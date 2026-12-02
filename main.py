@@ -22,8 +22,12 @@ async def health_check():
 
 @app.post("/events")
 async def create_event(event: Event):
-    return {"message": "Event received"}
-
+    return {
+        "message": "Event received",
+        "name": event.name,
+        "description": event.description,
+        "priority": event.priority
+    }
 
 @app.get("/info")
 async def info_check():
